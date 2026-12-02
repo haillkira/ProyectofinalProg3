@@ -7,7 +7,7 @@ use App\Models\Category;
 
 final class PropertyController
 {
-    public function __construct(private Property $properties, private Category $categories)
+    public function __construct(private Property $properties, private Category $categories, private \App\Models\PropertyImage $images, private \App\Services\ImageStorage $storage)
     {
     }
     /** Muestra catálogo público o listado privado; los filtros se limitan y parametrizan. */
@@ -34,7 +34,7 @@ final class PropertyController
         if ($item['status'] !== 'published') {
             $this->authorize($item);
         }
-        \view('detail', ['title' => $item['title'],'item' => $item]);
+        \view('detail', ['title' => $item['title'],'item' => $item, 'photos' => $this->images->forProperty((int) $item['id'])]);
     }
     /** Valida datos de un formulario, guarda cambios autorizados y devuelve errores sin perder los campos. */
     public function edit(): void
@@ -104,7 +104,8 @@ final class PropertyController
             \abortRequest(404, 'La publicación ya no existe.');
         }
         $this->authorize($item);
-        $this->properties->delete((int)$item['id']);
+        $files = $this->properties->delete((int)$item['id']);
+        $this->storage->remove($files);
         \flash('Publicación eliminada.');
         \redirect('admin');
     }

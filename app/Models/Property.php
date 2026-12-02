@@ -6,6 +6,16 @@ use PDO;
 
 final class Property
 {
+    private const SELECT_WITH_DETAILS = '
+        SELECT p.*,
+            (SELECT i.id FROM property_images i
+             WHERE i.property_id=p.id ORDER BY i.sort_order,i.id LIMIT 1) AS cover_id,
+            (SELECT COUNT(*) FROM property_images i WHERE i.property_id=p.id) AS photo_count,
+            c.name AS category_name, u.name AS author
+        FROM properties p
+        JOIN categories c ON c.id=p.category_id
+        JOIN users u ON u.id=p.user_id';
+
     public function __construct(private PDO $db)
     {
     }
@@ -36,7 +46,7 @@ final class Property
         $total = (int) $count->fetchColumn();
         $pages = max(1, (int) ceil($total / 5));
         $page = max(1, min($page, $pages));
-        $q = $this->db->prepare('SELECT p.*, c.name AS category_name, u.name AS author FROM properties p JOIN categories c ON c.id=p.category_id JOIN users u ON u.id=p.user_id' . $filter . ' ORDER BY p.id DESC LIMIT ? OFFSET ?');
+        $q = $this->db->prepare(self::SELECT_WITH_DETAILS . $filter . ' ORDER BY p.id DESC LIMIT ? OFFSET ?');
         foreach ($params as $i => $value) {
             $q->bindValue($i + 1, $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
         }
@@ -48,7 +58,7 @@ final class Property
     /** Obtiene una publicación con categoría y autor, o null si no existe. */
     public function find(int $id): ?array
     {
-        $q = $this->db->prepare('SELECT p.*, c.name AS category_name, u.name AS author FROM properties p JOIN categories c ON c.id=p.category_id JOIN users u ON u.id=p.user_id WHERE p.id=?');
+        $q = $this->db->prepare(self::SELECT_WITH_DETAILS . ' WHERE p.id=?');
         $q->execute([$id]);
         return $q->fetch() ?: null;
     }
@@ -64,10 +74,23 @@ final class Property
             $q->execute([...$values, $owner]);
         }
     }
-    /** Borra una publicación por identificador. El controlador ya ha verificado propiedad y CSRF. */
-    public function delete(int $id): void
+    /** Borra una publicación con bloqueo del padre y devuelve archivos a limpiar; la FK elimina sus metadatos. */
+    public function delete(int $id): array
     {
-        $q = $this->db->prepare('DELETE FROM properties WHERE id=?');
-        $q->execute([$id]);
+        $this->db->beginTransaction();
+        try {
+            $lock = $this->db->prepare('SELECT id FROM properties WHERE id=? FOR UPDATE');
+            $lock->execute([$id]);
+            $q = $this->db->prepare('SELECT filename FROM property_images WHERE property_id=?');
+            $q->execute([$id]);
+            $files = $q->fetchAll(PDO::FETCH_COLUMN);
+            $q = $this->db->prepare('DELETE FROM properties WHERE id=?');
+            $q->execute([$id]);
+            $this->db->commit();
+            return $files;
+        } catch (\Throwable $error) {
+            $this->db->rollBack();
+            throw $error;
+        }
     }
 }
