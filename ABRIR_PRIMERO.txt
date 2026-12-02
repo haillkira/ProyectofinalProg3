@@ -1,0 +1,20 @@
+INMOBILIARIA — PROGRAMACIÓN III — UASD
+
+1. Extrae esta carpeta completa. Ábrela en VS Code.
+2. En XAMPP inicia MySQL. Necesitas PHP 8.2 o superior.
+3. En la terminal PowerShell de VS Code ejecuta:
+
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\preparar-xampp.ps1
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\iniciar.ps1
+
+4. Abre http://localhost:8000
+5. Administrador: admin@inmobiliaria.test / AdminCMS2026!
+   Editor: editor@inmobiliaria.test / EditorCMS2026!
+6. Categorías Laravel: http://localhost:8001 (misma cuenta, sesión independiente).
+
+Se incluyen las dependencias de Laravel. No necesitas Node ni compilar assets.
+La instalación automática asume XAMPP en C:\xampp y MySQL root sin contraseña.
+Si tu configuración cambia, sigue README.md.
+
+Antes de publicar crea cuentas reales y elimina las cuentas demo. Revisa docs/DESPLIEGUE.md.
+La URL pública HTTPS queda pendiente de configurar en tu alojamiento.

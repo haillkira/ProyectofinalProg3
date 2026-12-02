@@ -1,0 +1,21 @@
+{
+  "checks_passed": 16,
+  "checks": [
+    "Portada carga con ilustración válida y assets locales",
+    "Catálogo muestra cinco tarjetas",
+    "Fetch real funciona desde el navegador",
+    "Resultados Fetch corresponden al filtro",
+    "Paginación con Fetch carga página dos",
+    "Validación JavaScript bloquea formulario vacío",
+    "Modal pide confirmación antes de borrar",
+    "Formulario de edición conserva valores de la propiedad",
+    "inicio sin desbordamiento horizontal a 390px",
+    "catalogo sin desbordamiento horizontal a 390px",
+    "panel sin desbordamiento horizontal a 390px",
+    "formulario sin desbordamiento horizontal a 390px",
+    "Menú Bootstrap móvil desplegable",
+    "Módulo Laravel accesible desde navegador",
+    "Laravel sin desbordamiento horizontal a 390px",
+    "Sin errores JavaScript durante los recorridos"
+  ]
+}
