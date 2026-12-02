@@ -12,6 +12,7 @@ foreach (explode(';', $schema) as $sql) {
         $pdo->prepare($sql)->execute();
     }
 }
+$pdo->prepare(file_get_contents(__DIR__ . '/../database/002_property_images.sql'))->execute();
 if (in_array('--demo', $argv, true)) {
     $pdo->beginTransaction();
     try {
