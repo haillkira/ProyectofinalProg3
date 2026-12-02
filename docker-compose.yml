@@ -1,0 +1,67 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: inmobiliaria_prog3
+      MARIADB_USER: cms
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Copia .env.example a .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Define DB_ROOT_PASSWORD}
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  cms:
+    build:
+      context: .
+      target: cms
+    ports:
+      - 127.0.0.1:8080:80
+    environment:
+      DB_DSN: mysql:host=db;port=3306;dbname=inmobiliaria_prog3;charset=utf8mb4
+      DB_USER: cms
+      DB_PASSWORD: ${DB_PASSWORD}
+      LARAVEL_URL: ${LARAVEL_URL:-http://localhost:8081}
+      SESSION_SECURE_COOKIE: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  laravel:
+    build:
+      context: .
+      target: laravel
+    ports:
+      - 127.0.0.1:8081:80
+    environment:
+      APP_NAME: InmobiliariaCategorias
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY:-}
+      APP_URL: ${LARAVEL_URL:-http://localhost:8081}
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_DATABASE: inmobiliaria_prog3
+      DB_USERNAME: cms
+      DB_PASSWORD: ${DB_PASSWORD}
+      SESSION_DRIVER: file
+      SESSION_COOKIE: inmobiliaria_laravel
+      SESSION_LIFETIME: 30
+      SESSION_SECURE_COOKIE: "false"
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      LOG_CHANNEL: stderr
+      CMS_URL: ${CMS_URL:-http://localhost:8080/index.php?r=admin}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - laravel-storage:/var/www/html/storage
+    restart: unless-stopped
+volumes:
+  db-data:
+  laravel-storage:

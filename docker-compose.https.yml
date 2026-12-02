@@ -1,0 +1,29 @@
+# Se combina con docker-compose.yml en un servidor con dos dominios apuntando a él.
+services:
+  cms:
+    environment:
+      SESSION_SECURE_COOKIE: "true"
+  laravel:
+    environment:
+      SESSION_SECURE_COOKIE: "true"
+  caddy:
+    image: caddy:2
+    ports:
+      - 80:80
+      - 443:443
+      - 443:443/udp
+    environment:
+      CMS_DOMAIN: ${CMS_DOMAIN:?Define CMS_DOMAIN}
+      LARAVEL_DOMAIN: ${LARAVEL_DOMAIN:?Define LARAVEL_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?Define ACME_EMAIL}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - cms
+      - laravel
+    restart: unless-stopped
+volumes:
+  caddy-data:
+  caddy-config:
