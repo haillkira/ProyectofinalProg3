@@ -65,3 +65,9 @@ Repite con un correo diferente y rol `editor`. Si publicas una base local que ya
 ## Estado
 
 Los archivos de despliegue se incluyen para instalación reproducible. El entorno de preparación no dispone de Docker y no se construyeron imágenes aquí. No se ha contratado alojamiento, configurado DNS ni publicado una URL. Esos pasos requieren el destino real de despliegue.
+
+## Fotografías en instalaciones existentes
+
+Después de reconstruir la imagen del CMS, ejecuta `docker compose exec cms php scripts/update-images.php` para agregar la tabla en un volumen de base que ya tenía datos. Las bases nuevas la reciben mediante los SQL de inicialización. El servicio CMS incluye GD y EXIF y conserva archivos en el volumen `property-images`.
+
+Respalda la base junto con ese volumen. La configuración Compose de esta actualización se valida estructuralmente, pero su construcción y ejecución en Docker continúan pendientes de comprobar en el equipo de despliegue.

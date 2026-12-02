@@ -99,4 +99,18 @@ Consulta `docs/DESPLIEGUE.md`. El ZIP incluye Dockerfile con dos targets, Compos
 
 ## Verificación y sustentación
 
-Consulta `docs/PRUEBAS.md`, `docs/REQUISITOS.md` y `docs/AUDITORIA_SEGURIDAD.md`. La auditoría distingue controles implementados, pruebas realizadas y tareas pendientes de producción. Las fotos se representan con la ilustración del proyecto original y los datos son académicos ficticios. Revisa y comprende el código antes de la sustentación individual.
+Consulta `docs/PRUEBAS.md`, `docs/REQUISITOS.md` y `docs/AUDITORIA_SEGURIDAD.md`. La auditoría distingue controles implementados, pruebas realizadas y tareas pendientes de producción. Las propiedades sin fotos muestran la ilustración del proyecto original. Puedes cargar fotografías propias desde el botón Fotos del panel; los datos demo siguen siendo académicos ficticios. Revisa y comprende el código antes de la sustentación individual.
+
+## Actualización de fotografías y diseño
+
+El catálogo incorpora el tema verde del proyecto de Programación IV, portadas reales y un detalle con galería. El botón **Fotos** permite cargar, elegir portada y borrar imágenes de una propiedad. Administrador y autor pueden gestionarlas; las fotos de borradores solo son accesibles para sus usuarios autorizados.
+
+Para una instalación existente ejecuta una sola actualización aditiva, desde la raíz:
+
+```powershell
+& 'C:\xampp\php\php.exe' .\scripts\update-images.php
+```
+
+Después cierra las ventanas PHP anteriores y ejecuta de nuevo `scripts/iniciar.ps1`. Este script habilita GD para el proceso del CMS si encuentra la DLL de XAMPP y fija los límites de carga para ese proceso. Los archivos de configuración personales se conservan. Las instalaciones nuevas ejecutan esta creación de tabla desde el instalador habitual.
+
+Consulta `docs/ACTUALIZACION_FOTOS.md` para aplicar el parche y `docs/PRUEBAS_FOTOS.md` para los resultados de la actualización.

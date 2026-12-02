@@ -27,3 +27,7 @@
 ## Alcance de la adaptación
 
 Se eligió un CMS de alquileres y se redujeron los roles a administrador y editor para cumplir la especificación de esta materia. El catálogo conserva campos del proyecto original como ciudad, dirección, habitaciones, baños y superficie. Contratos, conversaciones, aplicación Android y escritorio pertenecen al proyecto de Programación IV y quedan fuera del alcance de este CMS.
+
+## Mejora adicional de fotografías
+
+La actualización posterior al commit base `8edd4f0` agrega galería y portada (unidad 2), validación de archivos y controles de galería en JavaScript (unidad 3), controlador y modelo PDO (unidad 4), una tabla relacionada `property_images` (unidad 5), permisos y validación del contenido real (unidad 7) y GD con volumen de imágenes en Docker (unidad 8). El módulo de categorías Laravel continúa usando el mismo esquema y sus pruebas de integración siguen aprobadas.

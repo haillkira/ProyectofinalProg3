@@ -45,3 +45,14 @@ Fuentes oficiales para ampliar la revisión:
 - https://www.php.net/manual/es/function.password-hash.php
 - https://laravel.com/docs/12.x/csrf
 - https://laravel.com/docs/12.x/authentication
+
+## Extensión de auditoría: fotografías, 2 de diciembre de 2026
+
+- El gestor exige sesión, autor o administrador y CSRF en cargas, portada y borrado. El endpoint de lectura vuelve a consultar el estado de la publicación y oculta fotos privadas con 404.
+- La validación usa origen de carga HTTP, tamaño real en disco, Fileinfo, dimensiones y decodificación GD. El archivo se recodifica como JPEG con un nombre aleatorio; el nombre y MIME enviados por el navegador no determinan la ruta ni la salida.
+- Se rechazan SVG, contenido falso, archivos mayores de 5 MB e imágenes de más de 12 megapíxeles. Las copias quedan limitadas a 1600 px y se retiran los metadatos originales. La orientación EXIF se corrige cuando PHP dispone de EXIF.
+- Los archivos quedan fuera de public. Un bloqueo transaccional de la propiedad vuelve a verificar al autor y mantiene el máximo de ocho fotos en peticiones simultáneas. Los lotes rechazados eliminan sus archivos temporales generados.
+- Al borrar una publicación, sus filas de imagen se eliminan mediante FK y los archivos se limpian después del commit. Los fallos de disco se registran para revisar posibles archivos huérfanos. Un cierre inesperado entre escritura y commit también puede dejar un archivo privado sin referencia, que no será accesible por HTTP.
+- El respaldo debe incluir tanto MySQL como `storage/property-images`. Docker usa un volumen persistente para las fotografías.
+
+La fuente técnica sobre validación, Fileinfo y límites de getimagesize se encuentra en https://www.php.net/manual/en/function.getimagesize.php y las comprobaciones de origen en https://www.php.net/manual/en/function.is-uploaded-file.php.

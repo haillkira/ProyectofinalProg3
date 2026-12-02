@@ -10,3 +10,5 @@ Bootstrap 5.3.3: MIT, copyright The Bootstrap Authors. Los archivos conservan su
 Laravel y su estructura inicial: MIT, copyright Taylor Otwell. https://github.com/laravel/laravel y https://github.com/laravel/framework/blob/12.x/LICENSE.md
 
 Las dependencias de Composer incluidas en `laravel/vendor` conservan sus licencias y metadatos. El listado exacto está en `laravel/composer.lock` y `laravel/vendor/composer/installed.json`.
+
+La actualización de fotografías toma como referencia el catálogo y detalle nuevos del mismo repositorio de Programación IV, revisados en `2235baf`. Los controladores, almacenamiento y modelos de fotografías se implementan para PHP/PDO y MySQL; los componentes Blazor y la conexión Blob no forman parte de esta actualización.
