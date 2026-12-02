@@ -38,4 +38,4 @@ El archivo `.patch` descargado no necesita formar parte del commit. Las imágene
 
 ## Alcance de verificación
 
-La aplicación fue probada en PHP/MariaDB bajo Linux. El script PowerShell se revisó como código; se debe comprobar su arranque en tu XAMPP. La construcción Docker y el despliegue HTTPS siguen pendientes. Consulta el detalle de pruebas en `PRUEBAS_FOTOS.md`.
+La aplicación fue probada en PHP/MariaDB bajo Linux. El script PowerShell se revisó como código; se debe comprobar su arranque en tu XAMPP. La construcción Docker, la importación de 13 propiedades y 14 fotografías y el acceso HTTPS inicial fueron verificados en Azure el 2 de diciembre de 2026. La revisión funcional completa en producción sigue pendiente. Consulta el detalle de pruebas en `PRUEBAS_FOTOS.md`.

@@ -5,6 +5,6 @@
 <main id="contenido" class="container content">@if(session('status'))<p class="alert alert-info" role="status">{{ session('status') }}</p>@endif
 @if($errors->any())<div class="alert alert-danger" role="alert"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
 @yield('content')</main>
-<footer class="site-footer container"><p>Inmobiliaria · Módulo de categorías · Laravel y Eloquent</p></footer>
+<footer class="site-footer container"><p>Yerferson Rosario Peña · Matrícula 100444062<br>Proyecto final de Programación 3<br>Profesor Ariel Pereyra</p></footer>
 <div class="modal fade" id="deleteModal" role="dialog" tabindex="-1" aria-labelledby="deleteTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 id="deleteTitle" class="modal-title fs-5">¿Eliminar categoría?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><p id="deleteDescription">Esta acción es permanente.</p></div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn btn-danger" id="confirmDelete">Eliminar</button></div></div></div></div>
 </body></html>

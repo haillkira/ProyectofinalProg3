@@ -1,4 +1,4 @@
-/* Adaptación del tema inmobiliario de Programación IV al HTML Bootstrap del CMS PHP. */
+/* Tema inmobiliario para el CMS PHP de Programación III con Bootstrap. */
 :root { --forest: #203f30; --header-green: #567740; --soft-green: #f3f6f0; }
 .site-header { background: var(--header-green); border-bottom: 0; }
 .site-header .brand, .site-header .brand span, .site-header .nav-link { color: #fff; }

@@ -21,12 +21,12 @@
 | 6 | Comparación antes/después | Sección correspondiente en README. |
 | 7 | Auditoría OWASP | `AUDITORIA_SEGURIDAD.md`. |
 | 7 | Escape y CSRF | `e()`, `textContent`, Blade `{{ }}`, token PHP y middleware Laravel. |
-| 8 | Dockerfile y Compose | Targets cms/laravel, MariaDB y proxy HTTPS. Construcción pendiente en Docker. |
-| 8 | URL pública HTTPS | Pendiente de servidor, DNS y verificación pública. |
+| 8 | Dockerfile y Compose | Targets cms/laravel, MariaDB y proxy HTTPS. Imágenes construidas y contenedores ejecutándose en Azure. |
+| 8 | URL pública HTTPS | Despliegue inicial HTTPS verificado el 2 de diciembre de 2026; enlaces personalizados en README. |
 
-## Alcance de la adaptación
+## Alcance del CMS
 
-Se eligió un CMS de alquileres y se redujeron los roles a administrador y editor para cumplir la especificación de esta materia. El catálogo conserva campos del proyecto original como ciudad, dirección, habitaciones, baños y superficie. Contratos, conversaciones, aplicación Android y escritorio pertenecen al proyecto de Programación IV y quedan fuera del alcance de este CMS.
+Catálogo y administración de alquileres con roles administrador y editor, categorías, ciudad, dirección, precio, habitaciones, baños, superficie y fotografías.
 
 ## Mejora adicional de fotografías
 

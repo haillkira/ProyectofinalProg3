@@ -64,10 +64,17 @@ Repite con un correo diferente y rol `editor`. Si publicas una base local que ya
 
 ## Estado
 
-Los archivos de despliegue se incluyen para instalación reproducible. El entorno de preparación no dispone de Docker y no se construyeron imágenes aquí. No se ha contratado alojamiento, configurado DNS ni publicado una URL. Esos pasos requieren el destino real de despliegue.
+El 2 de diciembre de 2026 se construyeron las imágenes en Ubuntu de Azure y se iniciaron CMS, Laravel, MariaDB y Caddy. Se importaron 13 propiedades y 14 registros de fotografías. Se verificó acceso HTTPS público al CMS y redirección HTTPS de Laravel. La revisión funcional completa en producción continúa pendiente.
 
 ## Fotografías en instalaciones existentes
 
 Después de reconstruir la imagen del CMS, ejecuta `docker compose exec cms php scripts/update-images.php` para agregar la tabla en un volumen de base que ya tenía datos. Las bases nuevas la reciben mediante los SQL de inicialización. El servicio CMS incluye GD y EXIF y conserva archivos en el volumen `property-images`.
 
-Respalda la base junto con ese volumen. La configuración Compose de esta actualización se valida estructuralmente, pero su construcción y ejecución en Docker continúan pendientes de comprobar en el equipo de despliegue.
+Respalda la base junto con ese volumen. La configuración Compose fue construida y ejecutada en el servidor Azure.
+
+## Direcciones personalizadas de la entrega
+
+- CMS: https://proyecto-final-yerferson-158-158-108-53.sslip.io
+- Laravel: https://categorias-yerferson-158-158-108-53.sslip.io
+
+Configura CMS_DOMAIN, LARAVEL_DOMAIN, CMS_URL y LARAVEL_URL en el archivo privado `.env`. Usa ambos archivos Compose en cada actualización de producción. No publiques `.env`, respaldos SQL, fotografías privadas ni claves SSH en GitHub.

@@ -2,7 +2,7 @@
 
 ## Alcance y criterio
 
-Revisión de código y pruebas locales del CMS PHP/PDO y categorías Laravel. Se usa como referencia OWASP Top 10 y se cubren explícitamente inyección SQL, XSS, CSRF, contraseñas y sesiones. Este documento registra decisiones y evidencias del código adaptado; no atribuye vulnerabilidades comprobadas al repositorio C# original. Las pruebas ejecutadas y sus resultados están en `PRUEBAS.md`.
+Revisión de código y pruebas locales del CMS PHP/PDO y categorías Laravel. Se usa como referencia OWASP Top 10 y se cubren explícitamente inyección SQL, XSS, CSRF, contraseñas y sesiones. Este documento registra decisiones y evidencias del CMS de Programación III. Las pruebas ejecutadas y sus resultados están en `PRUEBAS.md`.
 
 | Área OWASP | Hallazgo de diseño o riesgo revisado | Control aplicado y archivo |
 |---|---|---|

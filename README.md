@@ -1,14 +1,29 @@
-# Inmobiliaria · CMS de Programación III
+# Proyecto final de Programación III · Yerferson Rosario Peña
 
-Proyecto individual INF-516, UASD. Catálogo de alquileres en República Dominicana, adaptado del proyecto del estudiante en https://github.com/haillkira/apifinal, revisión `bc972c9f716d05502c4f244ce632252432e88a1f`.
+Proyecto final individual de Programación III, UASD. CMS de alquileres inmobiliarios en República Dominicana con PHP, PDO, MySQL/MariaDB y un módulo de categorías en Laravel.
 
-Conserva la identidad verde y crema, la portada y su ilustración, y el enfoque de casas y apartamentos en alquiler. Implementa en PHP el contenido, las sesiones y la persistencia solicitados por el curso. El esquema de esta versión está en MySQL/MariaDB, separado de Azure SQL.
+Interfaz responsive en verde y crema, catálogo con filtros y paginación, administración de publicaciones y galería de fotografías. Implementa arquitectura MVC, sesiones, roles y consultas preparadas.
+
+## Datos académicos
+
+- **Estudiante:** Yerferson Rosario Peña
+- **Matrícula:** 100444062
+- **Profesor:** Ariel Pereyra
+- **Asignatura:** Programación III
+- **Universidad:** UASD
+
+## Acceso público
+
+- [Catálogo inmobiliario](https://proyecto-final-yerferson-158-158-108-53.sslip.io)
+- [Categorías Laravel](https://categorias-yerferson-158-158-108-53.sslip.io)
+
+Los enlaces personalizados se configuran en el despliegue. La publicación inicial con HTTPS fue verificada el 2 de diciembre de 2026. El servidor Azure contiene 13 propiedades y 14 registros de fotografías importados desde el respaldo.
 
 ## Arranque en Windows con XAMPP
 
-Requisitos: PHP 8.2 o superior, extensiones PDO MySQL, mbstring, OpenSSL, fileinfo, DOM, XML y tokenizer; MySQL o MariaDB activo. El ZIP incluye `laravel/vendor` con sus licencias y `composer.lock`. Composer es necesario solo para reinstalar dependencias.
+Requisitos: PHP 8.2 o superior, extensiones PDO MySQL, mbstring, OpenSSL, fileinfo, DOM, XML y tokenizer; MySQL o MariaDB activo. Al clonar desde GitHub, ejecuta `composer install --no-dev --prefer-dist` dentro de `laravel` antes de iniciar con XAMPP. Docker instala las dependencias durante la construcción.
 
-Extrae el ZIP, abre su carpeta en VS Code y ejecuta desde la raíz:
+Clona el repositorio, abre su carpeta en VS Code y ejecuta desde la raíz:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\preparar-xampp.ps1
@@ -95,15 +110,15 @@ La conexión de Eloquent usa internamente el controlador de base de datos de Lar
 
 Consulta `docs/DESPLIEGUE.md`. El ZIP incluye Dockerfile con dos targets, Compose con MariaDB y un archivo adicional con Caddy para HTTPS. Los puertos locales son 8080 y 8081.
 
-**URL pública de la entrega: pendiente de desplegar y verificar.** Requiere un servidor y dominios del estudiante. La entrega no puede marcarse como desplegada hasta que ambas URL funcionen con certificado válido.
+Desplegado en una máquina virtual Ubuntu de Azure con Docker Compose, MariaDB y Caddy. La construcción de las imágenes, importación de datos y acceso HTTPS inicial se verificaron el 2 de diciembre de 2026. Consulta los enlaces personalizados de la sección Acceso público. La revisión funcional completa en producción sigue pendiente.
 
 ## Verificación y sustentación
 
-Consulta `docs/PRUEBAS.md`, `docs/REQUISITOS.md` y `docs/AUDITORIA_SEGURIDAD.md`. La auditoría distingue controles implementados, pruebas realizadas y tareas pendientes de producción. Las propiedades sin fotos muestran la ilustración del proyecto original. Puedes cargar fotografías propias desde el botón Fotos del panel; los datos demo siguen siendo académicos ficticios. Revisa y comprende el código antes de la sustentación individual.
+Consulta `docs/PRUEBAS.md`, `docs/REQUISITOS.md` y `docs/AUDITORIA_SEGURIDAD.md`. La auditoría distingue controles implementados, pruebas realizadas y tareas pendientes de producción. Las propiedades sin fotos muestran una ilustración de referencia. Puedes cargar fotografías propias desde el botón Fotos del panel; los datos demo siguen siendo académicos ficticios. Revisa y comprende el código antes de la sustentación individual.
 
 ## Actualización de fotografías y diseño
 
-El catálogo incorpora el tema verde del proyecto de Programación IV, portadas reales y un detalle con galería. El botón **Fotos** permite cargar, elegir portada y borrar imágenes de una propiedad. Administrador y autor pueden gestionarlas; las fotos de borradores solo son accesibles para sus usuarios autorizados.
+El catálogo incorpora un tema verde y crema, portadas fotográficas y una página de detalle con galería. El botón **Fotos** permite cargar, elegir portada y borrar imágenes de una propiedad. Administrador y autor pueden gestionarlas; las fotos de borradores solo son accesibles para sus usuarios autorizados.
 
 Para una instalación existente ejecuta una sola actualización aditiva, desde la raíz:
 

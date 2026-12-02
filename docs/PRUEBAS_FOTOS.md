@@ -12,7 +12,7 @@ Entorno PHP 8.4.28, GD y EXIF, MariaDB 11.8.9 y Chromium Headless. Las dependenc
 | HTML de las páginas existentes y del gestor/galería con fotos | 13 documentos validados sin errores con Nu Html Checker. |
 | Sintaxis PHP y JavaScript | Sin errores. |
 | Aplicación del parche sobre el commit base | Comprobada con git apply --check y comparación del resultado. |
-| Docker y PowerShell | Configuración revisada; ejecución pendiente en los entornos de destino. |
+| Docker y PowerShell | Construcción Docker y arranque en Azure comprobados. Scripts de arranque y actualización ejecutados en Windows/XAMPP. |
 
 Total de 90 comprobaciones funcionales y de seguridad aprobadas. Las de migración se ejecutaron en una base temporal independiente con el esquema anterior y una finca de ID 13. Se compararon todos los campos de usuarios, categorías y publicaciones antes y después de crear la tabla de imágenes, y nuevamente al repetir la migración. Las dos comparaciones fueron idénticas.
 

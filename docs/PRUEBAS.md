@@ -14,9 +14,9 @@ Pruebas ejecutadas el 27 de noviembre de 2026 en Linux con PHP 8.4.28, MariaDB 1
 | Sintaxis del JavaScript propio | Sin errores. |
 | Manifiesto Composer y auditoría | Manifiesto válido; sin avisos de vulnerabilidad en las dependencias instaladas al preparar la entrega. |
 | Compose local y combinación HTTPS | Ambos archivos aceptados por `docker compose config --quiet`. |
-| Construcción y ejecución de imágenes Docker | Pendiente; no hay motor Docker en el entorno de preparación. |
-| Scripts PowerShell bajo Windows/XAMPP | Preparados y revisados; ejecución pendiente en el equipo del estudiante. |
-| URL pública y certificado HTTPS | Pendientes de despliegue real. |
+| Construcción y ejecución de imágenes Docker | Imágenes CMS y Laravel construidas en Windows y Azure; servicios iniciados con MariaDB y Caddy en Azure. |
+| Scripts PowerShell bajo Windows/XAMPP | Arranque local y actualización de imágenes ejecutados por el estudiante en Windows/XAMPP. |
+| URL pública y certificado HTTPS | Despliegue inicial verificado: CMS HTTP 200 por HTTPS; Laravel redirige por HTTPS a categorías. Revisión funcional completa en producción pendiente. |
 
 ## Alcance de las pruebas HTTP
 
