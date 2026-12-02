@@ -1,0 +1,10 @@
+/config/local.php
+/laravel/.env
+/laravel/vendor/
+/laravel/storage/logs/*.log
+/laravel/storage/framework/sessions/*
+/laravel/storage/framework/views/*.php
+/laravel/bootstrap/cache/*.php
+/.env
+/storage/*
+!/storage/.gitkeep

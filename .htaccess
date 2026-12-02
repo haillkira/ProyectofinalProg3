@@ -1,0 +1,7 @@
+# Solo public/ contiene archivos accesibles. Si se copia la carpeta completa en htdocs, protege el resto.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(app|config|database|docs|scripts|storage|laravel|tests)(/|$) - [F,L,NC]
+<FilesMatch "^(\..*|composer\.(json|lock)|Dockerfile|docker-compose.*|README.*)$">
+Require all denied
+</FilesMatch>
