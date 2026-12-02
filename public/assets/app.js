@@ -55,18 +55,30 @@ if (filters) {
             results.replaceChildren();
             data.items.forEach(item => {
                 const article = make('article', 'col-md-6 col-xl-4');
-                const card = make('div', 'card h-100');
+                const card = make('div', 'card h-100 property-card');
                 const image = make('img', 'card-img-top property-illustration');
-                image.src = 'assets/hogar.svg'; image.alt = 'Ilustración de vivienda; imagen de referencia'; image.loading = 'lazy';
+                image.src = item.cover_id ? `index.php?r=photo&id=${encodeURIComponent(item.cover_id)}` : 'assets/hogar.svg';
+                image.alt = item.cover_id ? `Fotografía de ${item.title}` : 'Ilustración de referencia; esta propiedad aún no tiene fotos';
+                image.loading = 'lazy';
                 const body = make('div', 'card-body d-flex flex-column');
                 const title = make('h2', 'card-title');
                 const link = make('a', '', item.title);
                 link.href = `index.php?r=detail&id=${encodeURIComponent(item.id)}`;
                 title.append(link);
-                body.append(make('p', 'eyebrow', `${item.category_name} · ${item.city}`), title,
-                    make('p', '', `${item.bedrooms} hab. · ${item.bathrooms} baños · ${item.area} m²`),
-                    make('p', 'price mt-auto', `${item.currency} ${Number(item.price).toLocaleString('es-DO', { minimumFractionDigits: 2 })} / mes`));
-                card.append(image, body); article.append(card); results.append(article);
+                const features = make('dl', 'property-features');
+                [['Habitaciones', item.bedrooms], ['Baños', item.bathrooms]].forEach(([label, value]) => {
+                    const group = make('div', ''); group.append(make('dt', '', label), make('dd', '', value)); features.append(group);
+                });
+                const detail = make('a', 'btn btn-outline-primary w-100', 'Ver propiedad');
+                detail.href = link.href;
+                body.append(make('p', 'eyebrow', `${item.category_name} · ${item.city}`), title, features,
+                    make('p', 'small', `${Number(item.area).toLocaleString('es-DO')} m² de superficie`),
+                    make('p', 'price mt-auto', `${item.currency} ${Number(item.price).toLocaleString('es-DO', { minimumFractionDigits: 2 })} / mes`), detail);
+                const media = make('a', 'property-media'); media.href = link.href;
+                media.setAttribute('aria-label', `Ver ${item.title}`);
+                media.append(image, make('span', 'property-operation', 'Alquiler'));
+                if (Number(item.photo_count) > 0) media.append(make('span', 'property-photo-count', `${item.photo_count} fotos`));
+                card.append(media, body); article.append(card); results.append(article);
             });
             if (!data.items.length) results.append(make('p', 'col-12', 'No encontramos propiedades con estos filtros.'));
             document.getElementById('resultCount').textContent = `${data.total} publicaciones`;

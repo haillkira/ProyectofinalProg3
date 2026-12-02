@@ -1,3 +1,4 @@
+<p class="small">Guarda la propiedad y abre «Fotos» en el panel para agregar o cambiar sus fotografías.</p>
 <a href="<?= e(url('admin')) ?>">← Volver al panel</a><h1 class="mt-4"><?= e($title) ?></h1>
 <?php if ($errors): ?><div class="alert alert-danger" role="alert"><ul class="mb-0"><?php foreach ($errors as $error): ?><li><?= e($error) ?></li><?php endforeach ?></ul></div><?php endif ?>
 <form class="validated-form editor-form" method="post" action="<?= e(url('edit')) ?>" novalidate><?= csrf() ?><input type="hidden" name="id" value="<?= e($id) ?>">

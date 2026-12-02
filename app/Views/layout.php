@@ -7,8 +7,10 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/bootstrap.min.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/property-theme.css">
 <script src="assets/bootstrap.bundle.min.js" defer></script>
 <script src="assets/app.js" defer></script>
+<script src="assets/photos.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>

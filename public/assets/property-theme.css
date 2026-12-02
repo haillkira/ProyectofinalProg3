@@ -1,0 +1,54 @@
+/* Adaptación del tema inmobiliario de Programación IV al HTML Bootstrap del CMS PHP. */
+:root { --forest: #203f30; --header-green: #567740; --soft-green: #f3f6f0; }
+.site-header { background: var(--header-green); border-bottom: 0; }
+.site-header .brand, .site-header .brand span, .site-header .nav-link { color: #fff; }
+.site-header .nav-link:hover { color: #edf4d8; }
+.site-header .btn-primary, .site-header .btn-outline-primary {
+    --bs-btn-bg: #fff; --bs-btn-color: #345330; --bs-btn-border-color: #fff;
+    --bs-btn-hover-bg: #edf4e6; --bs-btn-hover-color: #243e23; --bs-btn-hover-border-color: #edf4e6;
+}
+.site-header .navbar-toggler { background: #f8f8f2; }
+.site-header :focus-visible { outline-color: #fff; }
+.catalog-heading { padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.property-card { border-radius: 17px; box-shadow: 0 2px 6px #203f3006; transition: box-shadow .18s; }
+.property-card:hover { box-shadow: 0 12px 30px #203f3010; }
+.property-media { position: relative; display: block; }
+.property-illustration { display: block; width: 100%; height: 240px; object-fit: cover; object-position: center; }
+.property-operation, .property-photo-count { position: absolute; padding: 7px 12px; background: #203f30ed; color: #fff; font-size: .75rem; border-radius: 8px; }
+.property-operation { top: 16px; right: 16px; }
+.property-photo-count { bottom: 14px; left: 16px; }
+.property-features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0; }
+.property-features > div { padding: 12px 16px; background: var(--soft-green); border-radius: 9px; border: 1px solid #e4eadf; }
+.property-features dt { font-size: .75rem; color: #586950; font-weight: 500; }
+.property-features dd { margin: 3px 0 0; font-size: 1.3rem; font-weight: 700; }
+.property-card .price { border-top: 1px solid var(--border); padding-top: 16px; }
+.card-title { overflow-wrap: anywhere; }
+.detail-heading { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding: 32px 0; }
+.detail-heading h1 { max-width: 760px; margin-bottom: 0; }
+.detail-heading .price { white-space: nowrap; margin: 0; font-size: 1.6rem; }
+.detail-heading .price small { font-size: .9rem; font-weight: 400; }
+.property-summary { background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 28px; }
+.property-details { margin: 24px 0; }
+.property-details > div { display: flex; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--border); padding: 14px 0; }
+.property-details dt { flex-shrink: 0; font-size: .9rem; font-weight: 500; }
+.property-details dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.detail-image { max-height: 680px; object-fit: cover; }
+.property-gallery { border-radius: 16px; overflow: hidden; background: #eaf0e4; }
+.gallery-stage { display: block; width: 100%; height: 520px; object-fit: contain; background: #dfe6da; }
+.gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.gallery-position { font-variant-numeric: tabular-nums; }
+.gallery-thumbnails { display: flex; overflow-x: auto; gap: 10px; padding: 4px 16px 16px; }
+.gallery-thumbnail { flex: 0 0 100px; background: transparent; border: 3px solid transparent; border-radius: 8px; padding: 0; overflow: hidden; }
+.gallery-thumbnail[aria-pressed="true"] { border-color: var(--forest); }
+.gallery-thumbnail img { display: block; width: 100%; height: 70px; object-fit: cover; }
+.photo-upload { padding: 25px; background: #fff; border: 1px solid var(--border); border-radius: 14px; }
+.photo-manager-card form { margin: 0; }
+@media (max-width: 767px) {
+    .detail-heading { display: block; padding: 24px 0; }
+    .detail-heading .price { margin-top: 20px; white-space: normal; }
+    .gallery-stage { height: 300px; }
+    .property-summary { padding: 22px; }
+    .gallery-thumbnail { flex-basis: 80px; }
+    .photo-upload { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .property-card { transition: none; } }
